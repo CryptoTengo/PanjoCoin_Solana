@@ -1,175 +1,129 @@
-# PanjoCoin (PNJC) — The Wrinkled Revolution
+# PanjoCoin (PNJC): The Wrinkled Revolution
 
-[![Status](https://img.shields.io/badge/Status-Pre--Launch%20v4.2-blue)](#status-and-verification-registry)
-[![Network](https://img.shields.io/badge/Network-Solana%20Mainnet--Beta-9945FF)](#technical-architecture)
-[![Standard](https://img.shields.io/badge/Token-Classic%20SPL-14F195)](#technical-architecture)
-[![Edition](https://img.shields.io/badge/Spec-DEX%20%26%20Institutional%20v4.2-informational)](#v42-documentation-suite)
+**Статус: предпусковая спецификация (v1.1).** PNJC ещё не развёрнут в Solana Mainnet-Beta. Адресов mint, мультиподписей, вестинга, пула и транзакций пока нет. Всё, что описано как планируемое, не является фактом. Ни один адрес или хэш транзакции не считается подтверждённым, пока не проверен в Solscan или Solana Explorer.
 
-Official repository overview for **PanjoCoin (PNJC)** (*The Wrinkled Revolution*) — a community, utility, and cultural token project on **Solana Mainnet-Beta** (**Classic SPL** standard, without Token-2022 extensions), paired with the commercial short-form vertical animation funnel **Panjo AI Cartoon Studio** (9:16 format, 20–40 seconds).
+PNJC — утилитарный и культурный токен в сети Solana, построенный на стандарте Classic SPL без расширений Token-2022.
 
-- **Package Version:** `v4.2 (DEX & Institutional Edition)`
-- **Status:** Pre-launch specification (the PNJC token has not yet been deployed on Mainnet-Beta)
-- **Public Links:** [cryptotengo.netlify.app](https://cryptotengo.netlify.app) · [github.com/CryptoTengo/PanjoCoin](https://github.com/CryptoTengo/PanjoCoin)
+> Этот репозиторий носит только информационный характер. Он не является публичной офертой, проспектом эмиссии, инвестиционной, налоговой или юридической консультацией, а также гарантией цены, ликвидности, листинга или доходности. Покупка PNJC не является пожертвованием и не даёт прав акционера, участника, владельца доли или кредитора.
 
-> **Legal and Technical Notice:** The v4.2 documentation suite is provided solely for informational and technical purposes and does **not** constitute a public offer, prospectus, investment/tax/legal advice, audit report, or guarantee of price, liquidity, reaching the graduation threshold (from 24 SOL; target benchmark 85 SOL), exchange listing, or charitable transfers. Purchasing or holding PNJC is not a donation and grants no shareholder, member, equity, or creditor rights. Implementation takes into account the legislation of Georgia (including the VASP / National Bank of Georgia perimeter, accounting via RS.ge, personal data protection, and copyright law) as well as international standards (including MiCA).
+## Ключевые параметры
 
----
+| Параметр | Спецификация |
+|---|---|
+| Сеть и стандарт | Solana Mainnet-Beta, Classic SPL Token |
+| Максимальная эмиссия | 10 000 000 000 PNJC (фиксированная) |
+| Decimals | 6 |
+| Комиссия за перевод | 0% на уровне токена (только сетевые комиссии Solana в SOL) |
+| Mint Authority | null (отзывается при создании) |
+| Freeze Authority | null (отключается при создании) |
+| Первичная продажа | Кривая связывания Raydium LaunchLab, 80% эмиссии |
+| Миграция | Автоматический переход в пул Raydium CPMM при фиксированном пороге 85 SOL, комиссия обмена 0,25% |
+| Режим LP-токенов | Фиксируется необратимо при инициализации (сжигание, блокировка или NFT-ключ комиссий) |
 
-## Table of Contents
+## Распределение
 
-- [Concept and Fictional Legend](#concept-and-fictional-legend)
-- [Technical Architecture](#technical-architecture)
-- [Launch Mechanism and Pool Graduation](#launch-mechanism-and-pool-graduation)
-- [Tokenomics, Squads Reserves, and 48-Month Vesting](#tokenomics-squads-reserves-and-48-month-vesting)
-- [Product Funnel and Ecosystem Utility](#product-funnel-and-ecosystem-utility)
-- [Roadmap](#roadmap)
-- [Post-Quantum Cryptography (PQC v4.2)](#post-quantum-cryptography-pqc-v42)
-- [Financial Model and Commercial Perimeter (Summary)](#financial-model-and-commercial-perimeter-summary)
-- [Status and Verification Registry](#status-and-verification-registry)
-- [Risks and Legal Boundaries](#risks-and-legal-boundaries)
-- [v4.2 Documentation Suite](#v42-documentation-suite)
+| Категория | Доля | Объём (PNJC) | Управление |
+|---|---|---|---|
+| Публичный запуск (LaunchLab → CPMM) | 80% | 8 000 000 000 | Кривая связывания, затем пул CPMM |
+| Благотворительный резерв | 5% | 500 000 000 | Мультиподпись Squads (≥2 подписей) |
+| Основная команда | 5% | 500 000 000 | Ончейн-вестинг 48 месяцев |
+| Основатель | 5% | 500 000 000 | Ончейн-вестинг 48 месяцев |
+| Казна DAO | 2% | 200 000 000 | Мультиподпись Squads (≥2 подписей) |
+| Сообщество и экосистема | 2% | 200 000 000 | Мультиподпись Squads (≥2 подписей) |
+| Казна проекта | 1% | 100 000 000 | Мультиподпись Squads (≥2 подписей) |
+| **Итого** | **100%** | **10 000 000 000** | |
 
----
+## Запуск и graduation
 
-## Concept and Fictional Legend
+1. Создаётся SPL mint на 10 000 000 000 PNJC, Mint и Freeze Authority переводятся в null.
+2. На кривую связывания LaunchLab помещается 8 000 000 000 PNJC.
+3. Когда кривая накапливает 85 SOL, она закрывается, а SOL и оставшиеся токены переводятся в пул Raydium CPMM.
+4. Режим LP-токенов публикуется в реестре верификации.
 
-The **PNJC** brand is built around the Tbilisi legend of a friendly Shar-Pei named **Panjo**, associated with bringing warmth and smiles to young patients at the **M. Iashvili Central Children's Clinical Hospital** (Iashvili CCC) alongside **ClownCare** volunteers and **SmileDonate** coordinators.
+Если 85 SOL не набраны, миграции не происходит. Торговля продолжается на кривой LaunchLab, и держатели могут продать токены обратно на кривую по правилам Raydium.
 
-The v4.2 architecture strictly separates the creative character from the operational perimeter: the legend serves as the mascot and ethical compass, while actual disbursements from the Charity Reserve (5%) are executed exclusively through a dedicated Squads multisig under a formal 5-status accounting procedure, written agreements under Georgian law, and a strict ban on publishing children's personal or medical data.
+## Резервы Squads (10%)
 
----
+Четыре резерва хранятся в отдельных мультиподписях Squads с минимальным порогом 2 подписи. Их остатки исключаются из голосующего предложения и кворума DAO.
 
-## Technical Architecture
+- **Благотворительный резерв (5%):** до 50 000 000 PNJC в календарный месяц. Каждая выплата проходит пять опубликованных статусов: (1) заявка, (2) комплаенс-проверка, (3) одобрение Squads, (4) письменный договор по праву Грузии и ончейн-перевод, (5) обезличенный публичный отчёт с хэшем транзакции. Резерв не используется для поддержки рынка, покрытия операционных убытков или выплат подписантам.
+- **Казна DAO (2%):** управляется голосованием держателей. Порог внесения предложения 0,5% голосующего предложения, кворум 5%, окно голосования 5 дней, принятие при большинстве более 50% «за». Ориентир расходов до 5% остатка в квартал.
+- **Сообщество и экосистема (2%):** конкурсы анимации, гранты и Panjo Story Relay с антифрод-проверкой.
+- **Казна проекта (1%):** разработка, AI/GPU-инфраструктура, безопасность, право и публичный журнал расходов. Ориентир расходов до 10% остатка в квартал.
 
-| Parameter | v4.2 Specification |
-| :--- | :--- |
-| Network & Standard | Solana Mainnet-Beta · **Classic SPL Token** (no Token-2022 extensions) |
-| Maximum Supply | `10,000,000,000 PNJC` (fixed) |
-| Decimals | `6` (`1 PNJC = 1,000,000` base units) |
-| Token Transfer Fee | `0%` at the SPL token level (only standard Solana network fees in SOL apply) |
-| Authorities | `Mint Authority = null`, `Freeze Authority = null` (revoked/disabled at creation) |
-| Initial Launch | **Raydium LaunchLab** bonding curve (60% of supply) |
-| Target DEX Pool | Auto-migration to **Raydium CPMM** (`0.25%` swap fee) |
-| Graduation Threshold | From `24 SOL` (minimum config threshold); target benchmark `85 SOL` |
-| LP Token Mode | Irreversibly fixed at launch (burn, lock, or fee-claim NFT key) |
-| Treasury & Vesting (40%) | 4 **Squads** multisigs (30%) + **48-month** on-chain vesting (10%) |
+Сжигание выполняется только инструкцией SPL Burn с публикацией хэша транзакции.
 
-### Core Protocol Invariants
+## Вестинг (10%)
 
-1. **Fixed Supply and Revoked Authorities:** `Mint Authority = null` and `Freeze Authority = null` upon initialization.
-2. **60% / 40% Split:** 60% is allocated to LaunchLab / CPMM migration; 40% is segregated into Squads reserves (30%) and vesting (10%).
-3. **Pre-Graduation Vesting Binding:** Recipient addresses for the 10% vesting share are locked strictly before pool graduation.
-4. **Exclusion from DAO Quorum:** Unused Squads reserves (30%) and unvested balances (10%) are excluded from circulating voting supply and DAO quorum.
-5. **Three Tiers of Verification:** (1) protocol architecture, (2) configuration parameters, and (3) confirmed on-chain facts on Solscan / Solana Explorer.
+Основная команда (5%) и основатель (5%) имеют отдельные ончейн-аккаунты вестинга (например, Streamflow) с одинаковым расписанием, которое отсчитывается от ончейн-timestamp миграции в CPMM.
 
----
+- Месяцы 1–6: клифф, разблокировка 0%.
+- С 7-го месяца: линейная разблокировка по 11 904 762 PNJC в месяц на каждую долю (23 809 524 PNJC в месяц суммарно, около 0,24% максимальной эмиссии).
+- 48-й месяц: округление, каждая доля достигает ровно 500 000 000 PNJC.
 
-## Launch Mechanism and Pool Graduation
+| Месяц | Накоплено (обе доли) | Доля пула вестинга |
+|---|---|---|
+| 6 | 0 | 0% |
+| 12 | 142 857 144 | 14,3% |
+| 24 | 428 571 432 | 42,9% |
+| 36 | 714 285 720 | 71,4% |
+| 48 | 1 000 000 000 | 100% |
 
-```text
-[Phase A: LaunchLab (60%)]  ──▶  SOL Threshold (from 24 SOL;  ──▶  [Phase B: Raydium CPMM]
-  6.00B PNJC (Classic SPL)        benchmark 85 SOL)                 Auto-migration + 0.25% fee
-                                                                    LP mode fixed at launch
-```
+## Обращающееся и голосующее предложение
 
-In parallel with the launch, the **40% perimeter (4.00B PNJC)** is established: 30% is placed into four **Squads** vaults, and 10% enters a 48-month vesting schedule (12-month cliff starting from pool graduation + 36 months linear unlock).
+- Circulating supply = рыночное предложение + разблокированный вестинг − сожжённые токены.
+- Голосующее предложение исключает нераспределённые остатки Squads и неразблокированный вестинг.
 
----
+## Продукт и утилитарность
 
-## Tokenomics, Squads Reserves, and 48-Month Vesting
+Доходность, выручка или рост цены не обещаются. Утилитарность описана как набор возможностей.
 
-| # | Category | Share | Volume (PNJC) | Control, Caps, and Purpose |
-| :-: | :--- | :---: | :---: | :--- |
-| 1 | Public Launch & CPMM Pool | 60% | 6,000,000,000 | Raydium LaunchLab → auto-migration to CPMM (0.25%) |
-| 2 | DAO Treasury | 12% | 1,200,000,000 | Squads; 0.5% proposal threshold, 5% quorum, 5-day window, `>50%` Yes; spend guide up to 5%/qtr |
-| 3 | Community & Ecosystem | 7% | 700,000,000 | Squads; animation contests, grants, Panjo Story Relay |
-| 4 | Project Treasury | 6% | 600,000,000 | Squads; dev, AI/GPU, security, legal, public expense log; spend guide up to 10%/qtr |
-| 5 | Core Team | 5% | 500,000,000 | 48-month on-chain vesting (13,888,889 PNJC/mo post-cliff) |
-| 6 | Founder | 5% | 500,000,000 | 48-month on-chain vesting (13,888,889 PNJC/mo post-cliff) |
-| 7 | Charity Reserve | 5% | 500,000,000 | Squads; cap up to 50,000,000 PNJC/mo, 5-status accounting, Georgian law agreements |
-| — | **Total** | **100%** | **10,000,000,000** | Reserves (30%) and unvested tokens (10%) excluded from DAO quorum |
+- **Panjo AI Cartoon Studio:** в разработке. Коммерческая готовность не заявляется, пока не опубликованы рабочее демо и пользовательские тесты. Платные тарифы оформляются через грузинское ООО. Опциональные приоритетные функции могут быть связаны с использованием PNJC.
+- **Конкурсы анимации:** если опубликованная анимация набирает 10 000 совокупных просмотров, лайков и репостов за календарный месяц, автор получает 10 000 PNJC после антифрод-проверки и проверки соответствия. Поданные работы переходят проекту по опубликованным правилам конкурса независимо от победы.
+- **Panjo Story Relay:** планируется. Вклад может фиксироваться в сети. Права на дивиденды или долю не предоставляются.
 
-### Vesting Schedule (10% = 1,000,000,000 PNJC Total)
+## Благотворительный резерв и защита детей
 
-| Milestone | Team (5%) | Founder (5%) | Total Unlocked | Cumulative % |
-| :--- | :---: | :---: | :---: | :---: |
-| Launch / Pre-Graduation | 0 | 0 | 0 | 0.0% |
-| Month 12 (end of cliff from pool) | 0 | 0 | 0 | 0.0% |
-| Month 24 (12 mos. linear) | 166,666,667 | 166,666,667 | 333,333,333 | 33.3% |
-| Month 36 (24 mos. linear) | 333,333,333 | 333,333,333 | 666,666,667 | 66.7% |
-| Month 48 (36 mos. linear complete) | 500,000,000 | 500,000,000 | 1,000,000,000 | 100.0% |
+Образ Панжо и тбилисская легенда — художественный вымысел. Благотворительный резерв предназначен для поддержки детских инициатив. Партнёрство с какой-либо больницей, клиникой или организацией не заявляется до подписания письменного соглашения. Имена, фотографии, диагнозы и любые другие персональные или медицинские данные детей не публикуются.
 
----
+## Дорожная карта (индикативно, без дат)
 
-## Product Funnel and Ecosystem Utility
+- **Этап 0. Архитектура:** завершён (документация v1.1).
+- **Этап 1. Деплой и пул:** юридическая экспертиза; регистрация грузинского операционного ООО; SPL mint и отзыв полномочий; четыре мультиподписи Squads; привязка адресов вестинга до миграции; аудит опубликован или явно указано, что он не проводился; открытие LaunchLab; миграция в CPMM при 85 SOL.
+- **Этап 2. Продукты и учёт:** релиз Panjo AI Cartoon Studio, конкурсы, публичный журнал расходов.
+- **Этап 3. DAO и благотворительность:** правила DAO, выплаты благотворительного резерва с пятистатусной отчётностью, переход к управлению через DAO.
 
-1. **Panjo AI Cartoon Studio** — vertical video creation (`9:16`, 20–40 sec.) with zero-crypto onboarding; advanced features (4K export, AI Lip-Sync, priority render queue, exclusive scenes/characters) accessed via commercial plans of the Georgian LLC or verified PNJC holding/usage.
-2. **Animation Contests and Grants (7% Reserve)** — unified rule: `10,000` combined views, likes, and reposts within 1 calendar month → `10,000 PNJC` reward after anti-fraud and compliance checks; all submitted animations transfer ownership to the project regardless of winning.
-3. **Panjo Story Relay & Co-Creation NFTs** — interactive storyline branches and on-chain co-creation certificates on Solana (no dividend or equity rights).
+## Реестр верификации
 
----
+Каждая строка остаётся в статусе **«Предпусковой»**, пока её адрес или хэш транзакции не опубликован и не проверен в Solscan или Solana Explorer.
 
-## Roadmap
+| Объект | Целевой параметр | Статус | Адрес / транзакция |
+|---|---|---|---|
+| SPL mint | 10 млрд PNJC, 6 decimals, Classic SPL | Предпусковой | [будет опубликовано] |
+| Mint Authority | null | Предпусковой | [будет опубликовано] |
+| Freeze Authority | null | Предпусковой | [будет опубликовано] |
+| Резервы Squads (4) | Порог ≥2 | Предпусковой | [будет опубликовано] |
+| Аккаунты вестинга (2) | Клифф 6 мес. + 42 мес. линейно | Предпусковой | [будет опубликовано] |
+| Кривая LaunchLab | 80%, миграция при 85 SOL | Предпусковой | [будет опубликовано] |
+| Пул CPMM и режим LP | Комиссия 0,25% | Предпусковой | [будет опубликовано] |
 
-| Stage | Status | Key Deliverables and Transition Criteria |
-| :--- | :---: | :--- |
-| **Stage 0. Architecture** | Completed | v4.2 documentation suite, 60%/40% model, three verification tiers, pre-launch registry |
-| **Stage 1. Deploy & Pool** | In Preparation | Classic SPL mint, 4 Squads multisigs (30%), vesting recipient binding (10%) pre-graduation, LaunchLab → CPMM (0.25%) |
-| **Stage 2. Products & Accounting** | In Development | Panjo AI Cartoon Studio features, contests/grants (7%), voting supply methodology, public expense log (6%) |
-| **Stage 3. DAO & Partners** | Planned | DAO governance rules (12%), partnerships, Charity Reserve (5%) initiatives and 5-status reporting |
+## Риски
 
----
+- Волатильность цены; возможна полная потеря стоимости.
+- Низкая ликвидность, проскальзывание или недостижение 85 SOL.
+- Риски смарт-контрактов, Solana, Raydium и Squads. Независимый сторонний аудит не завершён.
+- Регуляторные риски: правила Национального банка Грузии о виртуальных активах, MiCA в ЕС, законодательство о ценных бумагах в других странах. Доступ может быть ограничен в отдельных юрисдикциях.
+- Давление разблокировок с 7-го месяца и концентрация токенов у участников команды.
+- Налоговые последствия зависят от юрисдикции каждого держателя.
 
-## Post-Quantum Cryptography (PQC v4.2)
+## Открытые вопросы до запуска
 
-Because Classic SPL on Solana cannot replace base network cryptography in a single transaction, PQC adoption is structured as a phased hybrid architecture (8 steps aligned with Stages 0–3):
+- База расчёта порогов DAO (общая эмиссия, обращающееся предложение или казна).
+- Будет ли аудит проведён до или после LaunchLab.
+- Решение о регистрации VASP в Грузии.
+- Письменное заключение лицензированного юриста в Грузии и в каждой целевой юрисдикции.
+- Подписанное соглашение до первой выплаты из благотворительного резерва.
 
-- securing key materials, offline backups, Squads signers, and vesting addresses prior to deployment and pool graduation;
-- hybrid TLS / encryption and integrity profiles for APIs, archives, and the commercial Georgian LLC perimeter (including RS.ge accounting and personal data protection);
-- scheduled key rotation, restore drills, and readiness to adapt as Solana adopts quantum-resistant standards.
+## Документы (v1.1)
 
----
-
-## Financial Model and Commercial Perimeter (Summary)
-
-Commercial SaaS operations are run through a legal entity in Georgia (LLC, accounting via RS.ge), completely separated from liquidity pools. The figures below are **forecast models** from the pre-launch Business Plan v4.2 (24-month horizon, 18% annual discount rate, illustrative target round of `$250,000` within a `$150,000–$350,000` range):
-
-- **24-Month Revenue Scenarios:** Conservative — `$135,000`, Base — `$300,000`, Optimistic — `$620,000`.
-- **Base Scenario Benchmarks:** Gross Margin `~63.8%`, break-even `~M16–M18`, NPV `~$12,400`, IRR `~22%`, ROI `~42%`, ending cash at M24 `~$105,400`.
-- **Illustrative Use of Funds:** Studio development & scaling (`~35%`), AI/GPU infrastructure (`~25%`), marketing/activations (`~20%`), legal/RS.ge/ops (`~12%`), reserve/CAPEX (`~8%`).
-
----
-
-## Status and Verification Registry
-
-All items below currently hold **Pre-Launch v4.2** status. The *“Confirmed On-Chain”* status is assigned only after publishing addresses and transaction hashes on **Solscan** / **Solana Explorer**.
-
-| Registry Object | Verification Target | Current Status |
-| :--- | :--- | :---: |
-| PNJC SPL Token Mint | 10B PNJC, 6 decimals, `Mint/Freeze = null` | Pre-Launch v4.2 |
-| LaunchLab Curve & CPMM Pool | 60%, from 24 SOL (benchmark 85 SOL), CPMM 0.25%, LP mode | Pre-Launch v4.2 |
-| 4 Squads Multisigs (30%) | DAO (12%), Community (7%), Project (6%), Charity (5%) | Pre-Launch v4.2 |
-| 48-Month Vesting (10%) | Team (5%) + Founder (5%), bound pre-graduation, 12m cliff + 36m linear | Pre-Launch v4.2 |
-
----
-
-## Risks and Legal Boundaries
-
-- **Market and Liquidity:** volatility, risk of not reaching the graduation threshold, or low DEX liquidity.
-- **Technical and Third-Party Risks:** Solana / Raydium / Squads outages, GPU/API price increases; **no independent third-party audit of custom code is claimed** until a report is published.
-- **Regulatory and Operational:** changes in NBG / VASP regulations, taxation (RS.ge), IP, personal data protection, and MiCA; no unlicensed custodial intermediation.
-- **Social Perimeter:** strict prohibition on publishing children's names, photos, diagnoses, or other personal/medical data.
-
----
-
-## v4.2 Documentation Suite
-
-- Official White Paper v4.2 (`DEX & Institutional Edition`)
-- One-Pager v4.2
-- Pitch Deck v4.2
-- Tokenomics v4.2
-- Liquidity Pool Graduation v4.2
-- Ecosystem Utility & Product Briefing v4.2
-- Legal Notice & Risk Disclosure v4.2
-- Investment & Operational Business Plan v4.2
-- Post-Quantum Cryptography (PQC) Implementation Roadmap v4.2
+White Paper · Токеномика · Методология Circulating Supply · Регламент сжигания и защиты LP · Политика Благотворительного резерва · Меморандум DEX-бизнес-модели · Меморандум о правовой классификации · Панель прозрачности и верификации · Политика раскрытия казначейских адресов · Legal Disclaimer & Risk Disclosure · Roadmap
